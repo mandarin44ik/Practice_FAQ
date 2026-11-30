@@ -42,7 +42,7 @@ Pact_FAQ/
 ```bash
 pip install -r requirements.txt
 python run_pipeline.py                       # весь пайплайн (≈1-2 мин)
-python run_pipeline.py --search "как оплатить общежитие"   # семантический поиск
+python run_pipeline.py --search "когда заселение в общежитие"   # семантический поиск
 ```
 
 Зависимости: `pandas`, `pyarrow`, `scikit-learn`, `scipy`, `matplotlib`, `numpy`.
