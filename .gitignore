@@ -3,3 +3,6 @@ __pycache__/
 output/
 presentation/shots/
 *.before.pptx
+llm_run*.log
+output/faq_before_llm.json
+~$*

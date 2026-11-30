@@ -73,11 +73,17 @@ LLM подключается через `src/llm_client.py` (любой OpenAI-�
 в т.ч. локальную модель через Ollama):
 
 ```bash
-set LLM_API_KEY=sk-...
-set LLM_BASE_URL=https://api.moonshot.cn/v1   # или http://localhost:11434/v1 для Ollama
-set LLM_MODEL=kimi-k2
+# пример: Groq (бесплатный тариф, модель gpt-oss-120b)
+set LLM_API_KEY=gsk_...
+set LLM_BASE_URL=https://api.groq.com/openai/v1
+set LLM_MODEL=openai/gpt-oss-120b
 python run_pipeline.py --llm
 ```
+
+Другие провайдеры: Moonshot (`https://api.moonshot.cn/v1`, kimi-k2),
+Gemini (`https://generativelanguage.googleapis.com/v1beta/openai`, gemini-3-flash-preview),
+локальная Ollama (`http://localhost:11434/v1`).
+Клиент повторяет запрос до 3 раз с паузой при лимитах (429) и перегрузке (503).
 
 Что делает LLM при флаге `--llm`:
 - **Этап 2** (`classify_topics_llm`) — извлечение интентов и тем из реплик
