@@ -1,11 +1,4 @@
-"""Этап 2. Интенциональный анализ и кластеризация.
-
-- Правиловый классификатор тем по таксономии из config (multi-label).
-  При подключении LLM этот шаг заменяется промптом INTENT_PROMPT (prompts.py) —
-  правиловая разметка служит детерминированным fallback'ом.
-- TF-IDF + KMeans по «прочим» диалогам, чтобы найти темы, не покрытые таксономией.
-- Расчет метрик тем: частота, доля эскалаций, средняя длина ответа оператора.
-"""
+"""Этап 2. Разметка тем (правила или LLM), кластеризация непокрытых, метрики тем."""
 from __future__ import annotations
 
 import re
@@ -34,9 +27,7 @@ def classify_topics(text: str) -> list[str]:
 
 
 def classify_topics_llm(applicant_turns: str) -> list[str] | None:
-    """LLM-вариант интент-анализа (Этап 2): извлекает интенты и их темы
-    через INTENT_PROMPT. Возвращает None, если LLM не настроена — тогда
-    вызывающий код использует правиловый classify_topics."""
+    """Интент-анализ через INTENT_PROMPT. None -> fallback на правила."""
     result = llm_client.chat_json(
         INTENT_PROMPT.format(topics=", ".join(TOPICS), applicant_turns=applicant_turns)
     )

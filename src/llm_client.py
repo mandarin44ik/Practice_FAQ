@@ -1,18 +1,7 @@
-"""Клиент для подключения LLM (Этапы 2-3 задания).
+"""Клиент для любого OpenAI-совместимого LLM API (Groq, Moonshot, Ollama...).
 
-Поддерживает любой OpenAI-совместимый API. Настройка через переменные окружения:
-
-    set LLM_API_KEY=sk-...                          # ключ
-    set LLM_BASE_URL=https://api.moonshot.cn/v1     # необязательно
-    set LLM_MODEL=kimi-k2                           # необязательно
-
-Примеры провайдеров:
-    Kimi (Moonshot):  https://api.moonshot.cn/v1   модель kimi-k2 / moonshot-v1-8k
-    OpenAI:           https://api.openai.com/v1    модель gpt-4o-mini
-    Ollama (локально): http://localhost:11434/v1    модель qwen2.5:7b
-
-Если ключ не задан или API недоступен, LLM-этапы возвращают None,
-и пайплайн автоматически использует детерминированный fallback (правила + TF-IDF).
+Настройка: LLM_API_KEY, LLM_BASE_URL, LLM_MODEL. Без ключа возвращает None —
+пайплайн тогда работает на правилах + TF-IDF.
 """
 from __future__ import annotations
 
@@ -48,14 +37,13 @@ def chat(prompt: str, temperature: float = 0.2, timeout: int = 60) -> str | None
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {api_key}",
-            # без браузерного User-Agent часть провайдеров (Groq за Cloudflare)
-            # отклоняет запросы с кодом 403 / 1010
+            # без User-Agent Groq (Cloudflare) отклоняет запросы с 403/1010
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PactFAQ/1.0",
         },
     )
     import time
 
-    for attempt in range(3):  # до 3 попыток с паузой — от лимитов (429)
+    for attempt in range(3):  # ретраи на случай лимитов/перегрузки
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 data = json.loads(resp.read().decode("utf-8"))

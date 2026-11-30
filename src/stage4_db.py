@@ -1,14 +1,5 @@
-"""Этап 4. Интеграция в БД (SQLite) + эмбеддинги для семантического поиска.
-
-Схема:
-  topics(id, name, description)
-  faq_items(id, topic_id, question, answer, source_call_id, confidence_score, support, embedding)
-  meta(key, value) — словарь TF-IDF векторизатора для повторного использования при поиске.
-
-Эмбеддинг = L2-нормированный TF-IDF вектор вопроса (char 3-5 + word 1-2),
-сериализованный float32-массив. Семантический поиск — косинусная близость.
-Схема переносима на PostgreSQL + pgvector (см. README).
-"""
+"""Этап 4. Запись FAQ в SQLite (topics, faq_items, meta) и семантический поиск
+по косинусной близости TF-IDF векторов вопросов. Схема переносима на pgvector."""
 from __future__ import annotations
 
 import json
